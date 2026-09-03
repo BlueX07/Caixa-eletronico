@@ -1,7 +1,8 @@
 def caixa_eletronico():
     saldo = 1500
+    opcao = -1
 
-    while True:
+    while opcao != 0:
         print("1 - Consultar saldo")
         print("2 - Sacar")
         print("3 - Depositar")
@@ -9,10 +10,9 @@ def caixa_eletronico():
 
         opcao = int(input("Escolha uma opção: "))
 
-        if opcao == 0:
-            break
-        elif opcao == 1:
+        if opcao == 1:
             print("Saldo: R$", saldo)
+        
         elif opcao == 2:
             valor = float(input("Digite o valor do saque: "))
             if valor > 0 and valor <= saldo:
@@ -23,6 +23,7 @@ def caixa_eletronico():
                 print("O valor tem que ser positivo.")
             else:
                 print("Saldo insuficiente.")
+        
         elif opcao == 3:
             valor = float(input("Digite o valor do depósito: "))
             if valor > 0:
@@ -30,6 +31,9 @@ def caixa_eletronico():
                 print("Depósito realizado.")
             else:
                 print("Opção inválida.")
+
+        elif opcao != 0:
+            print("Opção inválida.")
     print("Sistema encerrado.")
 
 caixa_eletronico()
